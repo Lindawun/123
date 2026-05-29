@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林怡瑄 | 個人履歷 Portfolio</title>
+    <style>
+        /* 全局美化與 American Vintage 復古排版風 */
+        :root {
+            --bg-color: #faf8f5;
+            --primary-red: #a80f3e; /* 經典復古深紅 */
+            --denim-blue: #2b4c7e;  /* 丹寧深藍 */
+            --text-dark: #2c2c2c;
+            --text-muted: #666666;
+            --card-bg: #ffffff;
+            --accent-yellow: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Apple Color Emoji", "微軟正黑體", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 3px solid var(--text-dark);
+            box-shadow: 8px 8px 0px var(--text-dark);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+        }
+
+        /* 左側欄 - 復古丹寧色調 */
+        .sidebar {
+            width: 35%;
+            background-color: var(--denim-blue);
+            color: #ffffff;
+            padding: 40px 30px;
+            border-right: 3px solid var(--text-dark);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        /* 大頭貼外框美化 */
+        .avatar-container {
+            width: 140px;
+            height: 140px;
+            border: 3px solid var(--text-dark);
+            box-shadow: 4px 4px 0px var(--text-dark);
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-section h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 2px 2px 0px var(--primary-red);
+        }
+
+        .profile-section .sub {
+            font-size: 0.9rem;
+            background: var(--primary-red);
+            padding: 2px 8px;
+            display: inline-block;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .sidebar-block {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-block h3 {
+            font-size: 1.1rem;
+            border-bottom: 2px dashed #ffffff;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #f39c12;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-block p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .sidebar-block ul {
+            list-style: none;
+        }
+
+        .sidebar-block ul li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .sidebar-block ul li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+        }
+
+        /* 右側主內容區 */
+        .main-content {
+            width: 65%;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* 搞怪隱藏彩蛋按鈕 */
+        .egg-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-red);
+            color: white;
+            border: 2px solid var(--text-dark);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--text-dark);
+            border-radius: 4px;
+        }
+
+        .egg-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--text-dark);
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section h2 {
+            font-size: 1.4rem;
+            color: var(--primary-red);
+            border-left: 5px solid var(--denim-blue);
+            padding-left: 10px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--denim-blue);
+        }
+
+        .exp-time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .exp-desc {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            padding-left: 5px;
+        }
+
+        /* 技能特色徽章 */
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background: #eee;
+            color: var(--text-dark);
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 2px solid var(--text-dark);
+            border-radius: 4px;
+            box-shadow: 2px 2px 0px var(--text-dark);
+        }
+
+        .badge.special {
+            background: #fff6d6;
+            border-color: var(--primary-red);
+        }
+
+        /* 手機板響應式優化 */
+        @media (max-width: 768px) {
+            .resume-container {
+                flex-direction: column;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 3px solid var(--text-dark);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="avatar-container">
+                    <img src="https://images.unsplash.com/photo-1716904120863-71887fe7842c?q=80&w=600" alt="林怡瑄的大頭貼">
+                </div>
+                <h1>林怡瑄</h1>
+                <div class="sub">即將畢業 🎓</div>
+            </div>
+
+            <div class="sidebar-block">
+                <h3>基本資料</h3>
+                <p><strong>學號：</strong>111024043</p>
+                <p><strong>現居：</strong>台灣 • 台中市</p>
+                <p><strong>電話：</strong>09xx-xxx-xxx</p>
+                <p><strong>信箱：</strong><br>99031amanda@gmail.com</p>
+            </div>
+
+            <div class="sidebar-block">
+                <h3>教育背景</h3>
+                <p><strong>亞洲大學</strong><br>資訊傳播學系 4年級</p>
+            </div>
+
+            <div class="sidebar-block">
+                <h3>語言能力</h3>
+                <ul>
+                    <li>國語：精通 (母語等級)</li>
+                    <li>台語：精通 (溝通流利)</li>
+                    <li>英語：沒用 (基礎日常)</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <button class="egg-btn" onclick="showSurprise()">點擊觸發技能</button>
+
+            <section>
+                <h2>關於我</h2>
+                <p>
+                    我是林怡瑄，目前就讀亞洲大學資訊傳播學系四年級。我是一個擁有獨特生存哲學的「跨界通才」。在校期間接受完整的資傳專業訓練，理解數位內容與傳播媒體的運作邏輯。在課外則有豐富的職場實務歷練，具備極強的適應力與高效率執行心法。
+                </p>
+            </section>
+
+            <section>
+                <h2>工作經驗</h2>
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <span>麥當勞 (McDonald's) — 訓練員</span>
+                        <span class="exp-time">2021 年 12 月 至今</span>
+                    </div>
+                    <p class="exp-desc">
+                        長期深耕餐飲一線，負責新進員工培訓、產線崗位調度與標準化品質控管。在快速高壓的環境中，磨練出卓越的團隊溝通、緊急應變能力以及危機處理技巧。
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>核心技能與風格</h2>
+                <p>承襲資傳系「多元延伸」的特色，發展出多維度的技能樹：</p>
+                <div class="badge-container">
+                    <div class="badge">拍片與視覺敘事</div>
+                    <div class="badge">活動企劃與帶領</div>
+                    <div class="badge">高效率執行力</div>
+                    <div class="badge special">擺爛 (能在極短時間內爆發最高產值)</div>
+                    <div class="badge special">啥都會又啥都不會 (全方位彈性適應)</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // JavaScript 趣味小彩蛋
+        function showSurprise() {
+            alert("✨ 林怡瑄 隱藏技能啟動：【啥都會又啥都不會】防禦力+100%、期末報告高分通過、擺爛效率值突破天際！🚀");
+        }
+    </script>
+</body>
+</html>
